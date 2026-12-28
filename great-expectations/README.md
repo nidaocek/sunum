@@ -1,0 +1,35 @@
+# Great Expectations - class presentation
+
+**Live presentation:** https://nidaocek.github.io/sunum/great-expectations/
+
+A five-minute English presentation by **Nida &Ouml;cek**, based on a graded reader edition of *Great Expectations* by Charles Dickens. It looks like a 2D side-scrolling indie game: Pip walks with his lantern from scene to scene and the camera follows him.
+
+| # | Scene | Story | Book chapters |
+|---|-------|-------|---------------|
+| 1 | Title screen | Title, author, presenter | |
+| 2 | The Marshes | Pip helps a hungry convict | 1-2 |
+| 3 | Satis House | Miss Havisham, Estella and a new dream | 2-3 |
+| 4 | London | The secret fortune; Pip is ashamed of Joe | 4-6 |
+| 5 | The Secret | Magwitch returns: the money was his | 7 |
+| 6 | The River | The escape fails; Magwitch dies | 8-9 |
+| 7 | Goodbye | Joe forgives Pip; Pip meets Estella again | 9 |
+
+The full speech is in [SPEECH.md](SPEECH.md).
+
+## Controls
+
+| Input | Action |
+|-------|--------|
+| Right arrow, Space, Page Down, or tap the board | Next scene |
+| Left arrow, Page Up, or tap the left quarter | Previous scene |
+| 1 to 7, Home, End | Jump to a scene |
+| F | Full screen |
+| N | Show or hide the speech |
+
+## How it is made
+
+- One self-contained `index.html`: no downloads, works offline.
+- All drawings are original SVG art made in code; nothing is copied from the book or from a game.
+- Text is large (at least 44 units on a 1600-unit wide screen) for a classroom board. Only the speech panel is smaller.
+- Fonts: IM Fell English and Alegreya, SIL Open Font License 1.1.
+- Built with the help of Claude Code.

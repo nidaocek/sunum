@@ -6,6 +6,7 @@ Class presentations by Nida &Ouml;cek. Each one lives in its own folder and work
 
 | Presentation | Folder | Live link |
 |--------------|--------|-----------|
+| Great Expectations | [great-expectations/](great-expectations/) | https://nidaocek.github.io/sunum/great-expectations/ |
 | The Tragedy of Doctor Faustus | [faustus/](faustus/) | https://nidaocek.github.io/sunum/faustus/ |
 
 ## Adding a presentation
