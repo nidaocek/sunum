@@ -15,6 +15,10 @@ Pages from `main` at https://nidaocek.github.io/sunum/.
 - Do not commit book pages, photos of them, or other private source files. `pic/` and `private/`
   are ignored by git for this.
 - `main` is the live site: pushing there publishes. Ask the user first.
+- Every new presentation also goes on the user's GitHub profile (`nidaocek/nidaocek`, Projects
+  section). Standing user permission (2026-12-28): when a new presentation goes live, add its card
+  there and push to that repo's `main` in the same turn, without asking or being reminded.
+  This covers only the project cards. Steps: `class-presentation` skill, "Profile card".
 
 ## Making or changing a presentation
 

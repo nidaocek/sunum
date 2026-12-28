@@ -45,6 +45,7 @@ sunum/
 2. Put in `index.html`, `README.md` and `SPEECH.md`. Presentations do not share files, so changing one never breaks another.
 3. Add a card to the list in the root `index.html` and a row to the table above.
 4. When the change reaches the `main` branch, the website updates itself in a minute or two.
+5. Add a card to the Projects section of the [profile page](https://github.com/nidaocek).
 
 ## Credits
 

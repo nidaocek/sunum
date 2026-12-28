@@ -18,3 +18,19 @@ description: Make or change a class presentation in this repository (one folder 
   (`apt-get install tesseract-ocr`), several pages in parallel. Check every slide fact against them.
 - Test with Playwright: a screenshot of every scene, mid-walk frames in both directions, fast
   repeated key presses, taps, and a 16:10 window. Check that no text sits on a figure.
+
+## Profile card (part of publishing every new presentation)
+
+The user will not remember this step, so a new presentation is not finished without it.
+Do it right after the presentation is live. No need to ask: see the standing permission in CLAUDE.md.
+
+1. Attach `nidaocek/nidaocek` with `add_repo` (access `push`) and clone it. If it cannot be
+   reached, tell the user that the profile card is still missing.
+2. Copy `assets/project-great-expectations.svg` to `assets/project-<name>.svg`. Keep the size
+   (700 x 140), gold frame, text positions and "VIEW LIVE". Change the title, the one-line
+   description, the background colours and the small animated picture on the left (x 30-105).
+3. In `README.md`, under Projects, add the linked card above the "Repository" line. Link to
+   `https://nidaocek.github.io/sunum/<name>/`, width 700, with alt text.
+4. Check: the live link answers 200, and a screenshot shows the card next to the older ones.
+5. Push to `main` and tell the user in one line. If an existing card's picture changes later,
+   give the file a new name, because GitHub caches images.
