@@ -15,6 +15,10 @@ description: Make or change a class presentation in this repository (one folder 
   one short description). Only in the scene where the character is new.
 - Sizes must make sense: children small, adults bigger, but nobody absurdly big. Show age changes.
 - Follow the book's looks and events. A little humour is welcome on the last "thank you" slide.
+- Always horizontal (16:9), also on an upright phone or tablet (turn the stage 90 degrees).
+- Smart Board use: big round buttons in the lower corners, "Full screen" button on the title,
+  large touch areas, everything works without keyboard or hover, taps on empty places do nothing,
+  no long-press menu, and a light mode when frames are slow.
 - Draw original art. Do not reuse the book's pictures or copy game characters.
 - `great-expectations/index.html` is the game-style base: `ROOMS` (far/back/live/front layers),
   `STOP` / `SIZE` / `WEAR` (the hero in each scene), `WHO` (character cards), `NOTES` (speech), `.txt` sections (slide text).

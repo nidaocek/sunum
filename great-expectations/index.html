@@ -22,18 +22,18 @@ svg { display: block; overflow: visible; }
 #front { pointer-events: none; }
 .room { position: absolute; top: 0; width: 1600px; height: 900px; overflow: hidden; }
 .room.off, .hall.off { display: none; }
-.edge { position: absolute; inset: 0; background: linear-gradient(90deg,#050505,transparent 9%,transparent 91%,#050505); pointer-events: none; }
+.edge { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg,#050505,transparent 9%,transparent 91%,#050505); pointer-events: none; }
 .room > svg { position: absolute; left: 0; top: 0; }
 .par { will-change: transform; }
 .hall { position: absolute; top: 0; width: 520px; height: 900px; }
 #actor { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; pointer-events: none; }
-#shade { position: absolute; inset: 0; pointer-events: none;
+#shade { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none;
   background: radial-gradient(75% 85% at 50% 52%, transparent 45%, rgba(0,0,0,.72) 100%); }
-#grain { position: absolute; inset: 0; pointer-events: none; opacity: .13; mix-blend-mode: overlay; }
-#black { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .3s; }
+#grain { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; opacity: .13; mix-blend-mode: overlay; }
+#black { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .3s; }
 
 /* --- text --------------------------------------------------------------- */
-#scene { position: absolute; inset: 0; overflow: hidden; transition: filter .35s; }
+#scene { position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; transition: filter .35s; }
 #stage.focus #scene { filter: blur(9px) brightness(.42); }
 #stage.focus .txt { opacity: 0; }
 #stage.focus * { animation-play-state: paused; }
@@ -52,7 +52,7 @@ svg { display: block; overflow: visible; }
 .txt.on { visibility: visible; }
 .txt.on > * { opacity: 1; transform: none; transition: opacity .8s ease, transform .8s ease; }
 .txt.on > :nth-child(2) { transition-delay: .5s; } .txt.on > :nth-child(3) { transition-delay: 1.5s; }
-#card { position: absolute; inset: 0; opacity: 0; transition: opacity .35s; pointer-events: none; }
+#card { position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0; transition: opacity .35s; pointer-events: none; }
 #stage.focus #card { opacity: 1; }
 #card svg { position: absolute; left: 0; top: 0; }
 #card div { position: absolute; top: 250px; width: 760px; text-shadow: 0 2px 12px #000; }
@@ -60,6 +60,13 @@ svg { display: block; overflow: visible; }
 #card h3 small { display: block; font-size: 72px; margin-top: 12px; color: #ffc766; }
 #card p { font-size: 56px; line-height: 1.16; font-weight: 500; margin-top: 26px; text-wrap: balance; }
 
+/* Touch board: big buttons in the lower corners, where a hand reaches them easily. */
+.btn { position: absolute; z-index: 5; bottom: 22px; width: 104px; height: 104px; border-radius: 52px; border: 4px solid #ffc766; background: rgba(12,10,8,.72); color: #ffc766; font: 500 44px "GE Text", Georgia, serif; cursor: pointer; padding: 0; opacity: .8; }
+.btn:active { background: #ffc766; color: #15100c; opacity: 1; } .btn:focus { outline: none; } .btn:focus-visible { outline: 5px solid #fff; }
+.btn svg { width: 56px; height: 56px; margin: auto; pointer-events: none; } .btn[hidden] { display: none; }
+#prev { left: 24px; } #next { right: 24px; } #full { right: 156px; width: 270px; }
+/* Slow computer: leave out the most expensive effects. */
+.lite #grain { display: none; } .lite .drift, .lite .mote, .lite .rain { animation: none; } #stage.lite.focus #scene { filter: none; opacity: .16; }
 #notes { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 60px 30px; background: rgba(8,8,8,.94); font-size: 33px; line-height: 1.35; display: none; }
 #notes.on { display: block; }
 
@@ -147,6 +154,9 @@ svg { display: block; overflow: visible; }
   <section class="txt c"><h2>Thank you for listening!</h2><p>Do you have any questions?</p></section>
 
   <div id="card"></div>
+  <button class="btn" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="btn" id="full">Full screen</button>
+  <button class="btn" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div id="notes"></div>
   <div id="black"></div>
 </div>
@@ -177,7 +187,7 @@ const rect = (x, y, w, h, f, e = "") => `<rect x="${x}" y="${y}" width="${w}" he
 const P = (d, f, e = "") => `<path d="${d}" fill="${f}" ${e}/>`;
 const L = (d, c, w = 3, e = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
 const at = (x, y, s, body, sx = 1) => `<g transform="translate(${x} ${y}) scale(${s * sx} ${s})">${body}</g>`;
-const who = (id, body) => `<g data-who="${id}">${body}</g>`;
+const who = (id, body, x, y, w, h) => `<g data-who="${id}">${rect(x, y, w, h, "transparent")}${body}</g>`; // the rect is the touch area
 const hatch = (x, y, w, h, n, c, o = .25) => `<g opacity="${o}">${rep(n, () => { const a = x + rnd(w), b = y + rnd(h), l = rnd(14, 46); return L(`M${a} ${b}l${-l * .35} ${l}`, c, rnd(1, 2.6)); })}</g>`;
 const fog = (y, h, c, o, k = "") => `<g class="drift" opacity="${o}" ${k}>${rep(7, i => `<ellipse cx="${i * 290 - 60}" cy="${y + rnd(-24, 24)}" rx="${rnd(260, 400)}" ry="${h * rnd(.6, 1.1)}" fill="url(#${c})"/>`)}</g>`;
 const candle = (x, y, h = 40) => glow(x, y - h - 14, 95) + rect(x - 6, y - h, 12, h, "#d8c9a0") + P(`M${x} ${y - h - 30}q11 16 0 28q-11 -12 0 -28z`, "#ffdf8a", 'class="flick"');
@@ -362,9 +372,9 @@ const ROOMS = [
    + `<g>${P("M10 474L380 352L750 474Z", "#0b0d0c")}${rect(600, 356, 62, 90, "#0b0d0c")}${rect(40, 470, 680, 332, "#171a18")}${rect(66, 484, 628, 318, "#7a4218")}${rect(66, 484, 628, 318, "url(#g-warm)")}${rep(5, k => rect(66 + k * 157, 484, 10, 318, "#4a2810", 'opacity=".6"'))}${rect(66, 484, 628, 12, "#3a200e")}
      ${P("M590 802V640Q590 600 632 600H694V802Z", "#2a1a12")}${P("M614 802V680Q614 650 644 650H694V802Z", "#e8862c")}${L("M100 540H250M118 540v34M150 540v46M182 540v28M214 540v40", "#2a1a12", 6)}</g>` + grass(806, 90, "#0d1412", 44, 740),
   live: () => glow(655, 740, 130) + P("M306 716h112l-22 22h-20v64h-58v-64h-20z", "#101211")
-   + who("gargery", at(196, 800, .94, joe(false, { arm: L("M-62-200Q-90-160-60-118", "#8d7a5e", 28) + `<g transform="translate(58 -196)"><g class="hammer">${L("M0 0L62 22", "#8d7a5e", 28)}<circle cx="68" cy="24" r="15" fill="#d9b088"/>${L("M66 24V-54", "#5b4028", 11)}${rect(38, -84, 58, 34, "#3c3f42")}</g></g>` })) + at(520, 800, .9, mrsJoe))
+   + who("gargery", at(196, 800, .94, joe(false, { arm: L("M-62-200Q-90-160-60-118", "#8d7a5e", 28) + `<g transform="translate(58 -196)"><g class="hammer">${L("M0 0L62 22", "#8d7a5e", 28)}<circle cx="68" cy="24" r="15" fill="#d9b088"/>${L("M66 24V-54", "#5b4028", 11)}${rect(38, -84, 58, 34, "#3c3f42")}</g></g>` })) + at(520, 800, .9, mrsJoe), 70, 470, 540, 340)
    + `<g class="spark">${L("M344 700l-20-26M362 698l2-34M380 702l26-22", "#ffd67a", 5)}</g>`
-   + fog(760, 46, "fogc", .45, 'style="pointer-events:none"') + who("convict", at(1270, 802, 1, convict(false))),
+   + fog(760, 46, "fogc", .45, 'style="pointer-events:none"') + who("convict", at(1270, 802, 1, convict(false)), 1010, 300, 390, 510),
   front: () => grass(904, 50, "#030504", 60, 760, 1560) },
 
 { far: () => `<defs>${lin("s2", [[0, "#17100d"], [.7, "#3a2719"], [1, "#1b110b"]])}</defs>${rect(-300, 0, 2200, 900, "url(#s2)")}${rep(20, i => L(`M${-250 + i * 105} 0V800`, "#000", 34, 'opacity=".16"'))}${rep(7, i => rect(-200 + i * 300, 90, 170, 230, "#0f0a07", 'stroke="#5e4526" stroke-width="10" opacity=".55"'))}`,
@@ -373,13 +383,13 @@ const ROOMS = [
    + L("M0 0Q160 60 250 0M0 90Q80 80 130 0M1600 0Q1500 70 1430 0", "#cfc7ae", 2, 'opacity=".4"')
    + `<g transform="translate(640 640)">${P("M-190 0H190L200 22H-200Z", "#b7a77e")}${P("M-200 20Q-150 70-100 34Q-50 80 0 36Q60 82 110 34Q160 70 200 20V40L188 150H-188L-200 40Z", "#8f8060")}${P("M-176 150h20v14h-20zM156 150h20v14h-20z", "#0b0704")}
      <g transform="translate(20 0)">${rect(-78, -56, 156, 56, "#c9b780")}${rect(-54, -104, 108, 50, "#bba86f")}${rect(-31, -146, 62, 44, "#ad9a62")}${P("M-78-56q20 34 34 4q16 30 34 0q18 36 36 0q16 24 52-4v14h-156z", "#8d7c4e")}${L("M-78-56L-31-146L0-190L31-146L78-56M-54-104L0-190L54-104M-78 0Q-120-60-31-146M78 0Q130-70 31-146", "#e8e2cf", 2, 'opacity=".55"')}</g></g>`,
-  live: () => candle(480, 640, 60) + candle(806, 640, 44) + candle(500, 640, 34) + who("havisham", at(270, 802, .78, havisham)) + who("estella", at(1290, 802, 1, estella(false))) + motes(16),
+  live: () => candle(480, 640, 60) + candle(806, 640, 44) + candle(500, 640, 34) + who("havisham", at(270, 802, .78, havisham), 100, 340, 390, 470) + who("estella", at(1290, 802, 1, estella(false)), 1190, 510, 200, 300) + motes(16),
   front: () => "" },
 
 { far: () => `<defs>${lin("s3", [[0, "#11151c"], [.6, "#3a4048"], [1, "#8a7a58"]])}</defs>${rect(-300, 0, 2200, 900, "url(#s3)")}${rep(12, i => house(-280 + i * 170, 800, 178, rnd(300, 480), "#20262e", i > 6 ? .15 : 0))}<g transform="translate(980 330)">${P("M-60 480V0Q-56-90 0-110Q56-90 60 0V480ZM-6-110h12v-60h-12z", "#1a2027")}</g>`,
   back: () => house(-60, 800, 250, 330, "#14171c", .35, 2) + house(1010, 800, 210, 560, "#12151a", .3, -3) + house(1250, 800, 380, 700, "#0e1014", .3, 2) + rect(0, 792, 1600, 108, "#0d0e10") + rep(3, r => rep(17, i => `<ellipse cx="${i * 100 + r % 2 * 50}" cy="${812 + r * 32}" rx="44" ry="11" fill="#1b1d21"/>`))
    + L("M900 800V420M900 420q0-26 26-26", "#07080a", 14) + P("M880 420h40l12-62h-64zM862 358h76l-38-34z", "#07080a") + P("M884 414h32l8-50h-48z", "#ffd98a"),
-  live: () => glow(900, 392, 330) + at(130, 802, .82, joe(true)) + who("biddy", at(310, 802, .86, biddy)) + who("jaggers", at(1290, 804, 1, jaggers)) + `<g id="friend" data-who="herbert" class="walker gent hat">${herbert}</g>` + fog(800, 40, "fogw", .3, 'style="pointer-events:none"'),
+  live: () => glow(900, 392, 330) + at(130, 802, .82, joe(true)) + who("biddy", at(310, 802, .86, biddy), 226, 520, 168, 290) + who("jaggers", at(1290, 804, 1, jaggers), 930, 160, 530, 650) + `<g id="friend" data-who="herbert" class="walker gent hat">${rect(-62, -300, 124, 305, "transparent")}${herbert}</g>` + fog(800, 40, "fogw", .3, 'style="pointer-events:none"'),
   front: () => "" },
 
 { far: () => `<defs>${lin("s4", [[0, "#0c1114"], [1, "#1c2326"]])}</defs>${rect(-300, 0, 2200, 900, "url(#s4)")}${rep(26, i => L(`M${-280 + i * 80} 0V800`, "#000", 26, 'opacity=".2"'))}`,
@@ -397,7 +407,7 @@ const ROOMS = [
   back: () => `<defs>${lin("wat", [[0, "#5a6a66"], [.3, "#2a3838"], [1, "#080c0d"]])}</defs>${rect(0, 730, 1600, 170, "url(#wat)")}`
    + rect(0, 798, 400, 20, "#1c140e") + rep(5, i => rect(26 + i * 84, 806, 20, 94, "#0f0a07")) + rep(9, i => L(`M${i * 45} 798v20`, "#000", 3)) + rect(372, 716, 18, 100, "#1c140e"),
   live: () => `<g opacity=".75">${rep(16, i => `<g class="drift" style="animation-duration:${6 + i % 5}s;animation-delay:${-i}s">${L(`M${(i * 211) % 1500} ${748 + i * 9}h${60 + i * 6}`, "#a5b5ae", 2.5)}</g>`)}</g><g id="boat-e">${chasers()}</g><g id="boat-b">${boatBack()}</g>`,
-  front: () => `<g id="boat-f">${hull()}</g><clipPath id="above"><rect x="-600" y="-400" width="2800" height="1238"/></clipPath><g clip-path="url(#above)"><g id="mag-w">${at(0, 0, .8, convict(true))}</g><g id="com-w" data-who="compeyson">${at(0, 0, .85, compeyson)}</g></g>${["mag-s", "com-s"].map(i => `<g id="${i}">${L("M-70-10Q-110-90-140-60M-36-20Q-60-150-84-140M0-24V-170M36-20Q60-150 84-140M70-10Q110-90 140-60", "#d5e2dc", 10)}<ellipse rx="130" ry="18" fill="none" stroke="#d5e2dc" stroke-width="6"/></g>`).join("")}` + `<g id="ripple">${[[430, 70], [1412, 100]].map(([x, w]) => `<g class="drift" style="animation-duration:5s;animation-name:breathe">${L(`M${x - w} 838q${w / 2} 9 ${w} 0t${w} 0`, "#c3d1cb", 5)}${L(`M${x - w * .7} 852h${w * 1.3}`, "#8fa39d", 3)}</g>`).join("")}</g>` + fog(850, 40, "fogw", .35) },
+  front: () => `<g id="boat-f">${hull()}</g><clipPath id="above"><rect x="-600" y="-400" width="2800" height="1238"/></clipPath><g clip-path="url(#above)"><g id="mag-w">${at(0, 0, .8, convict(true))}</g><g id="com-w" data-who="compeyson">${rect(-110, -400, 230, 400, "transparent")}${at(0, 0, .85, compeyson)}</g></g>${["mag-s", "com-s"].map(i => `<g id="${i}">${L("M-70-10Q-110-90-140-60M-36-20Q-60-150-84-140M0-24V-170M36-20Q60-150 84-140M70-10Q110-90 140-60", "#d5e2dc", 10)}<ellipse rx="130" ry="18" fill="none" stroke="#d5e2dc" stroke-width="6"/></g>`).join("")}` + `<g id="ripple">${[[430, 70], [1412, 100]].map(([x, w]) => `<g class="drift" style="animation-duration:5s;animation-name:breathe">${L(`M${x - w} 838q${w / 2} 9 ${w} 0t${w} 0`, "#c3d1cb", 5)}${L(`M${x - w * .7} 852h${w * 1.3}`, "#8fa39d", 3)}</g>`).join("")}</g>` + fog(850, 40, "fogw", .35) },
 
 { far: () => `<defs>${lin("s7", [[0, "#0d1012"], [1, "#2a3030"]])}</defs>${rect(-300, 0, 2200, 900, "url(#s7)")}${rep(9, r => rep(16, i => rect(-280 + i * 140 + r % 2 * 70, r * 90, 132, 82, "#39403e", `opacity="${rnd(.16, .34)}"`)))}`,
   back: () => rect(0, 790, 1600, 110, "#0e0f0f") + rep(9, i => L(`M${i * 200} 796L${(i * 200 - 800) * 1.4 + 800} 900`, "#000", 4))
@@ -441,14 +451,14 @@ const WHO = {
 /* The boat is drawn around Pip's place in it (x = 0). Herbert and Pip stand side by side. */
 const boatBack = () => `<g transform="translate(155 0) scale(1.2)">${dressed("suit", herbert)}</g>${L("M160-104L60 110", "#4a3320", 11)}<g id="mag-in">${at(430, 20, .8, convict(true))}</g>`;
 const hull = () => `<g transform="translate(200 0)">${P("M-370-52Q-330-34-290-30H330Q400-36 450-76Q440 40 340 74H-280Q-350 50-370-52Z", "#2b1b10")}${P("M-370-52Q-330-34-290-30H330Q400-36 450-76L446-54Q400-14 330-10H-290Q-340-14-366-32Z", "#5a3b22")}${L("M-340 14H400M-316 44H372", "#150c06", 4)}</g>`;
-const chasers = () => `<g transform="scale(.85)">${at(-200, 10, 1, soldier)}${at(-60, 10, 1, soldier)}<g id="com-in" data-who="compeyson">${at(230, 70, 1, compeyson)}</g>${at(90, 10, 1, soldier)}${L("M-250-60L-330 100M-120-60L-190 104", "#3b2a1c", 11)}<g transform="translate(-30 6)">${hull().replace("translate(200 0)", "scale(1)").replace("#2b1b10", "#1a1d1e").replace("#5a3b22", "#6b2a20")}</g></g>`;
+const chasers = () => `<g transform="scale(.85)">${at(-200, 10, 1, soldier)}${at(-60, 10, 1, soldier)}<g id="com-in" data-who="compeyson">${rect(-110, -400, 230, 400, "transparent")}${at(230, 70, 1, compeyson)}</g>${at(90, 10, 1, soldier)}${L("M-250-60L-330 100M-120-60L-190 104", "#3b2a1c", 11)}<g transform="translate(-30 6)">${hull().replace("translate(200 0)", "scale(1)").replace("#2b1b10", "#1a1d1e").replace("#5a3b22", "#6b2a20")}</g></g>`;
 
 /* ---------- build ---------- */
 const $ = s => document.querySelector(s), stage = $("#stage"), world = $("#world"), front = $("#front");
 world.innerHTML = DEFS + ROOMS.map((r, i) => `<div class="room off" style="left:${i * STEP}px">${svg(r.far(), "par")}${svg(r.back())}${svg(r.live())}<div class="edge"></div></div>`).join("")
   + rep(N - 1, i => `<div class="hall off" style="left:${i * STEP + W}px"><svg width="520" height="900">${rect(0, 0, 520, 900, "#050505")}${rep(5, k => rect(20 + k * 104, 380, 84, 420, "#17100b") + L(`M${40 + k * 104} 400v${rnd(200, 380)}M${76 + k * 104} 420v${rnd(200, 360)}`, "#0a0705", 4))}${rect(0, 372, 520, 26, "#1e150e")}${rect(0, 798, 520, 26, "#1a120c")}</svg></div>`);
 front.innerHTML = ROOMS.map((r, i) => `<div class="room off" style="left:${i * STEP}px">${svg(r.front())}</div>`).join("");
-$("#actor").innerHTML = `<g id="lady">${estella(true)}</g><g id="pip" data-who="pip" style="pointer-events:none">${pipBody(true)}</g><g id="duo"></g>`;
+$("#actor").innerHTML = `<g id="lady">${estella(true)}</g><g id="pip" data-who="pip" style="pointer-events:none">${rect(-62, -236, 150, 240, "transparent")}${pipBody(true)}</g><g id="duo"></g>`;
 const pip = $("#pip"), rooms = [...world.querySelectorAll(".room")], fronts = [...front.children], halls = [...world.querySelectorAll(".hall")], pars = rooms.map(r => r.querySelector(".par")), txts = [...document.querySelectorAll(".txt")], notes = $("#notes");
 { // film grain
   const c = $("#grain"), g = c.getContext("2d"), d = g.createImageData(c.width, c.height);
@@ -533,7 +543,7 @@ function street() {
   put("#friend", STOP[LONDON] + 135 + stroll, FLOOR, 0, SIZE[LONDON] * heading, SIZE[LONDON]); $("#friend").classList.toggle("walk", on);
   return on;
 }
-function show(i) { txts.forEach((t, k) => t.classList.toggle("on", k === i)); notes.textContent = NOTES[i]; try { history.replaceState(null, "", "#" + (i + 1)); } catch { /* not allowed inside some previews */ } }
+function show(i) { txts.forEach((t, k) => t.classList.toggle("on", k === i)); notes.textContent = NOTES[i]; $("#prev").hidden = i === 0; $("#next").hidden = i === N - 1; $("#full").hidden = i > 0 || !!document.fullscreenElement || !document.fullscreenEnabled; try { history.replaceState(null, "", "#" + (i + 1)); } catch { /* not allowed inside some previews */ } }
 function done(i) { cur = i; move = null; dir = 1; start = clock; show(i); const q = queued; queued = null; if (q !== null && q !== cur) go(q); }
 function go(i) {
   i = clamp(i, 0, N - 1); reveal(null);
@@ -547,15 +557,16 @@ function go(i) {
 }
 const target = d => go((queued !== null ? queued : move && !move.jump ? move.b : cur) + d);
 /* Point at a new character: the scene stops and blurs, and the character is introduced. */
-let closed = 0;
 function reveal(id) {
   if (id === focus) return;
-  if (focus && !id) closed = performance.now();
   focus = id; stage.classList.toggle("focus", !!id);
   if (id) { const [fig, side, name, more, text] = WHO[id], x = side === "l" ? 340 : 1260;
     $("#card").innerHTML = svg(`<circle cx="${x}" cy="520" r="560" fill="url(#g-warm)" opacity=".6"/>` + fig) + `<div style="left:${side === "l" ? 780 : 90}px"><h3>${name}${more ? `<small>${more}</small>` : ""}</h3><p>${text}</p></div>`; }
 }
+let slow = 0;
 function frame(now) {
+  // Many slow frames in a row: switch to the light version.
+  slow = document.hidden || now - last > 1000 ? 0 : Math.max(0, slow + (now - last > 34 ? 1 : -1)); if (slow > 60) stage.classList.add("lite");
   const dt = Math.min((now - last) / 1000, .25); last = now;
   if (!focus) {
     clock += dt;
@@ -573,25 +584,33 @@ function frame(now) {
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key;
-  if (["ArrowRight", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); if (!e.repeat) target(1); }
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(k)) { document.activeElement.blur(); e.preventDefault(); if (!e.repeat) target(1); }
   else if (["ArrowLeft", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); if (!e.repeat) target(-1); }
   else if (k === "Home") go(0); else if (k === "End") go(N - 1);
   else if (k >= "1" && k <= String(N)) go(+k - 1);
   else if (k === "n" || k === "N") notes.classList.toggle("on");
-  else if (k === "f" || k === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  else if (k === "f" || k === "F") fullscreen();
 });
 const under = e => { const g = !move && document.elementFromPoint(e.clientX, e.clientY)?.closest?.("[data-who]"); return g ? g.dataset.who : null; };
 addEventListener("pointermove", e => { if (e.pointerType === "mouse" && !e.buttons && (e.movementX || e.movementY)) reveal(under(e)); });
-let down = null; // tap a new character = who is it; tap elsewhere = next; left edge = back; or swipe
-addEventListener("pointerdown", e => { down = e.isPrimary ? { x: e.clientX, open: focus, quiet: performance.now() - closed < 350 } : null; });
+function fullscreen() { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().then(() => screen.orientation?.lock?.("landscape"))).catch(() => {}); }
+addEventListener("fullscreenchange", () => { $("#full").hidden = cur > 0 || !!document.fullscreenElement; });
+$("#next").onclick = () => target(1); $("#prev").onclick = () => target(-1); $("#full").onclick = fullscreen;
+addEventListener("contextmenu", e => e.preventDefault());        // a long press on the board must not open a menu
+addEventListener("click", () => { navigator.wakeLock?.request("screen").catch(() => {}); }); // keep the screen on
+// Tap a new character = who is it; tap again or elsewhere = close; swipe = next or back.
+// A tap on an empty place does nothing, so pointing at the picture never changes the scene.
+let down = null;
+addEventListener("pointerdown", e => { down = e.isPrimary && !e.target.closest(".btn") ? { x: upright ? e.clientY : e.clientX, open: focus } : null; });
 addEventListener("pointerup", e => {
-  if (!down) return; const { x, open, quiet } = down, dx = e.clientX - x, id = under(e); down = null;
+  if (!down) return; const { x, open } = down, dx = (upright ? e.clientY : e.clientX) - x, id = under(e); down = null;
   if (Math.abs(dx) > 60) target(dx < 0 ? 1 : -1);
   else if (id && (e.pointerType === "mouse" || id !== open)) reveal(id);
-  else if (open || quiet) reveal(null);
-  else target(e.clientX < innerWidth / 10 ? -1 : 1);
+  else reveal(null);
 });
-function fit() { const s = Math.min(innerWidth / 1600, innerHeight / 900); stage.style.transform = `scale(${s}) translate(-50%, -50%)`; }
+let upright = false; // on an upright screen the stage is turned, so the picture is always horizontal
+function fit() { upright = innerHeight > innerWidth; const [w, h] = upright ? [innerHeight, innerWidth] : [innerWidth, innerHeight];
+  stage.style.transform = `${upright ? "rotate(90deg) " : ""}scale(${Math.min(w / 1600, h / 900)}) translate(-50%, -50%)`; }
 addEventListener("resize", fit); fit();
 cur = clamp((parseInt(location.hash.slice(1)) || 1) - 1, 0, N - 1); show(cur); requestAnimationFrame(t => { last = t; frame(t); });
 </script>
