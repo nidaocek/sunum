@@ -22,8 +22,8 @@ The full speech is in [SPEECH.md](SPEECH.md).
 
 | Input | Action |
 |-------|--------|
-| Round button on the right, swipe left, Right arrow, Space, Page Down | Next scene |
-| Round button on the left, swipe right, Left arrow, Page Up | Previous scene |
+| Swipe left, scroll down, Right arrow, Space, Page Down | Next scene |
+| Swipe right, scroll up, Left arrow, Page Up | Previous scene |
 | Point at or tap a new character | The scene blurs and shows who it is; tap again to close |
 | 1 to 9, Home, End | Jump to a scene |
 | "Full screen" button on the title screen, or F | Full screen |
@@ -32,7 +32,7 @@ The full speech is in [SPEECH.md](SPEECH.md).
 ## On a Smart Board
 
 - Open the live link in Chrome or Edge and tap "Full screen" on the title screen.
-- Use the round buttons in the lower corners. A tap on an empty place does nothing, so it is safe to point at the picture.
+- Swipe with one finger to change the scene. A tap on an empty place does nothing, so it is safe to point at the picture.
 - The picture is always horizontal (16:9). On an upright phone or tablet it is turned sideways.
 - On a slow computer the deck turns off film grain, moving fog and blur by itself.
 
