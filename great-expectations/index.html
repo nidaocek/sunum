@@ -533,7 +533,7 @@ function street() {
   put("#friend", STOP[LONDON] + 135 + stroll, FLOOR, 0, SIZE[LONDON] * heading, SIZE[LONDON]); $("#friend").classList.toggle("walk", on);
   return on;
 }
-function show(i) { txts.forEach((t, k) => t.classList.toggle("on", k === i)); notes.textContent = NOTES[i]; history.replaceState(null, "", "#" + (i + 1)); }
+function show(i) { txts.forEach((t, k) => t.classList.toggle("on", k === i)); notes.textContent = NOTES[i]; try { history.replaceState(null, "", "#" + (i + 1)); } catch { /* not allowed inside some previews */ } }
 function done(i) { cur = i; move = null; dir = 1; start = clock; show(i); const q = queued; queued = null; if (q !== null && q !== cur) go(q); }
 function go(i) {
   i = clamp(i, 0, N - 1); reveal(null);
