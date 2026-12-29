@@ -11,8 +11,10 @@ A five-minute English presentation by **Nida &Ouml;cek**, based on a graded read
 | 3 | Satis House | Miss Havisham, Estella and a new dream | 2-3 |
 | 4 | London | The secret fortune; Pip is ashamed of Joe | 4-6 |
 | 5 | The Secret | Magwitch returns: the money was his | 7 |
-| 6 | The River | The escape fails; Magwitch dies | 8-9 |
-| 7 | Goodbye | Joe forgives Pip; Pip meets Estella again | 9 |
+| 6 | The River | The boats crash; Magwitch and Compeyson fall into the water | 9 |
+| 7 | The Prison | Pip tells Magwitch about his daughter; Magwitch dies | 8-9 |
+| 8 | Goodbye | Joe forgives Pip; Pip meets Estella again | 9 |
+| 9 | Thank you for listening! | Pip and Estella dance a Turkish halay (not in the book!) | |
 
 The full speech is in [SPEECH.md](SPEECH.md).
 
@@ -20,9 +22,10 @@ The full speech is in [SPEECH.md](SPEECH.md).
 
 | Input | Action |
 |-------|--------|
-| Right arrow, Space, Page Down, or tap the board | Next scene |
-| Left arrow, Page Up, or tap the left quarter | Previous scene |
-| 1 to 7, Home, End | Jump to a scene |
+| Right arrow, Space, Page Down, or tap an empty place | Next scene |
+| Left arrow, Page Up, or tap the left edge | Previous scene |
+| Point at or tap a new character | The scene blurs and shows who it is; tap again to close |
+| 1 to 9, Home, End | Jump to a scene |
 | F | Full screen |
 | N | Show or hide the speech |
 
@@ -31,5 +34,6 @@ The full speech is in [SPEECH.md](SPEECH.md).
 - One self-contained `index.html`: no downloads, works offline.
 - All drawings are original SVG art made in code; nothing is copied from the book or from a game.
 - Text is large (at least 44 units on a 1600-unit wide screen) for a classroom board. Only the speech panel is smaller.
+- Scenes 6 and 7 play by themselves: the crash comes after about 5 seconds, Magwitch dies after about 10.
 - Fonts: IM Fell English and Alegreya, SIL Open Font License 1.1.
 - Built with the help of Claude Code.

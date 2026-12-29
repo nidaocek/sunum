@@ -10,9 +10,14 @@ description: Make or change a class presentation in this repository (one folder 
 - Audience: B2 English class, shown on a Smart Board. Deck text in simple English.
 - User preferences: about 5 minutes, 6 slides (7 at most), mostly pictures, few and very large
   words (body 56 units, labels 44+ on a 1600 x 900 stage), main lines of the story only.
+- Headings in a red that fits the theme. No permanent name labels: names appear only when a
+  character is pointed at or tapped (blurred, dark scene + large figure + name as in the book +
+  one short description). Only in the scene where the character is new.
+- Sizes must make sense: children small, adults bigger, but nobody absurdly big. Show age changes.
+- Follow the book's looks and events. A little humour is welcome on the last "thank you" slide.
 - Draw original art. Do not reuse the book's pictures or copy game characters.
 - `great-expectations/index.html` is the game-style base: `ROOMS` (far/back/live/front layers),
-  `STOP` (where the hero stands), `NOTES` (speech), `.txt` sections (slide text).
+  `STOP` / `SIZE` / `WEAR` (the hero in each scene), `WHO` (character cards), `NOTES` (speech), `.txt` sections (slide text).
   Keep `NOTES` and `SPEECH.md` the same.
 - Book photos: order by the time in the file name, then read them with tesseract
   (`apt-get install tesseract-ocr`), several pages in parallel. Check every slide fact against them.

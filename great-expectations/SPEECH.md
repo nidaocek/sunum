@@ -1,6 +1,6 @@
 # Speech
 
-About 500 words: a little over four minutes at a calm speed, plus the walks between scenes.
+About 550 words: nearly five minutes at a calm speed, plus the walks between scenes.
 The same text is in the presentation (press N).
 
 ## 1. Title screen
@@ -9,7 +9,7 @@ Hello everyone. My name is Nida, and today I will tell you the story of Great Ex
 
 ## 2. The Marshes
 
-Pip is an orphan. He lives near the marshes with his sister, who is always angry, and her husband Joe. Joe is a blacksmith, and he is Pip's best friend. One day Pip meets an escaped convict. The man is cold and very hungry. Pip is terrified, but he steals food and a file for him. Later, soldiers catch the convict, but he does not tell them that Pip helped him. Remember this man, because he is important.
+Pip is an orphan. He lives near the marshes with his sister, who is always angry, and her husband, Joe Gargery. Joe is a blacksmith, and he is Pip's best friend. One day Pip meets an escaped convict. The man is cold and very hungry. Pip is terrified, but he steals food and a file for him. Later, soldiers catch the convict, but he does not tell them that Pip helped him. Remember this man, because he is important.
 
 ## 3. Satis House
 
@@ -25,8 +25,16 @@ When Pip is twenty-three, on a stormy night, an old man comes to his door. It is
 
 ## 6. The River
 
-Pip and his friends try to take Magwitch to a ship by boat. But his old enemy, Compeyson, has told the officers. There is an accident on the river. Compeyson drowns, and Magwitch is badly hurt and arrested. Pip visits him every day, because now he cares about him. Pip has also discovered a secret: Magwitch is Estella's father. Before he dies, Pip tells him that his daughter is alive, and that he loves her.
+Pip and Herbert try to take Magwitch to a ship by boat. But another boat is following them. In it are the soldiers and Compeyson, a criminal and Magwitch's old enemy. The boats crash, and Magwitch and Compeyson fall into the water. Compeyson drowns. Magwitch is badly hurt, and he is arrested.
 
-## 7. Goodbye
+## 7. The Prison
 
-Pip loses all his money, and he becomes ill. Who looks after him? Joe. Joe marries Biddy, a kind girl from the village, and they forgive Pip. Pip goes to work in India. Eleven years later, he returns and visits Satis House. The house is gone, but Estella is there in the moonlight. She has suffered, and she has changed. They hold hands and leave the garden as friends. Thank you for listening.
+The judge decides to hang Magwitch, but he is already very ill. Pip visits him every day in the prison hospital, because now he cares about him. Pip has discovered a secret: Magwitch is Estella's father. He holds his hands and says: your daughter is alive, she is a beautiful lady, and I love her. Magwitch kisses his hand and dies.
+
+## 8. Goodbye
+
+Pip loses all his money, and he becomes ill. Who looks after him? Joe. Joe marries Biddy, and they forgive Pip. Pip goes to work in India. Eleven years later, he returns and visits Satis House. The house is gone, but Estella is there in the moonlight. She has suffered, and she has changed. They hold hands and leave the garden as friends.
+
+## 9. Thank you for listening!
+
+And in my version, they also dance! Thank you for listening. Do you have any questions?

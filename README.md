@@ -8,7 +8,7 @@ Home of all class presentations by **Nida &Ouml;cek**: the finished ones and the
 
 | Presentation | Author | Style | Links |
 |--------------|--------|-------|-------|
-| Great Expectations | Charles Dickens | 2D side-scrolling game, 7 scenes | [Open](https://nidaocek.github.io/sunum/great-expectations/) - [About](great-expectations/README.md) - [Speech](great-expectations/SPEECH.md) |
+| Great Expectations | Charles Dickens | 2D side-scrolling game, 9 scenes | [Open](https://nidaocek.github.io/sunum/great-expectations/) - [About](great-expectations/README.md) - [Speech](great-expectations/SPEECH.md) |
 | The Tragedy of Doctor Faustus | Christopher Marlowe | Dark storybook, 9 slides | [Open](https://nidaocek.github.io/sunum/faustus/) - [About](faustus/README.md) |
 
 ## How to present
